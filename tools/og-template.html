@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Source for assets/og.jpg (the WhatsApp / social link preview, 1200x630).
+     It reads the names, date and place from ../config.js. To regenerate, run from the project folder:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --window-size=1200,630 --virtual-time-budget=6000 --screenshot=og.png "file://$PWD/tools/og-template.html"
+     then convert og.png to assets/og.jpg. -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;box-sizing:border-box}
+  body{width:1200px;height:630px;overflow:hidden;background:#6b2233 url("../assets/cover.jpg") center 49%/1200px auto no-repeat;
+    display:flex;flex-direction:column;align-items:center;padding-top:62px;color:#f7f3e8;text-align:center}
+  h1{font-family:'Playfair Display',serif;font-style:normal;font-weight:400;font-size:92px;line-height:1.1;letter-spacing:.01em;text-shadow:0 3px 14px #240a1099;white-space:nowrap;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"calt" 0}
+  .t{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.32em;font-size:27px;margin-top:14px;color:#e6dcc8}
+  .d{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.24em;font-size:22px;margin-top:22px;color:#c9a97f}
+</style></head>
+<body>
+  <h1 id="n"></h1>
+  <div class="t">WEDDING INVITATION</div>
+  <div class="d" id="d"></div>
+<script src="../config.js"></script>
+<script>
+  var C = window.INVITE, n = document.getElementById("n");
+  n.textContent = C.groom + " & " + C.bride;
+  var p = {};
+  new Intl.DateTimeFormat("en-GB", {day:"2-digit", month:"long", year:"numeric", timeZone:C.timeZone})
+    .formatToParts(new Date(C.start)).forEach(function(x){ p[x.type] = x.value; });
+  document.getElementById("d").textContent =
+    (p.day + " " + p.month + " " + p.year + "  \u00b7  " + C.venue.place.split(",")[0]).toUpperCase();
+  for (var s = 92; n.scrollWidth > 1100 && s > 40; s -= 2) n.style.fontSize = s + "px";   /* long names */
+</script>
+</body></html>
