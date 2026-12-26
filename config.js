@@ -45,8 +45,7 @@ window.INVITE = {
     label: "With Love and Blessings,",
     /* one entry per group, shown top to bottom */
     hosts: [
-      { names: ["Mr. Basheer", "&", "Mrs. Fasila"], note: "(Parents of the Groom)" },
-      { names: ["Afi", "&", "Fella"], note: "(Family of the Groom)" },
+      { names: ["Mr. Basheer & Mrs. Fasila", "Afi & Fella"], note: "(Family of the Groom)" },
     ],
     blessing: [
       "We request the honor of your presence",

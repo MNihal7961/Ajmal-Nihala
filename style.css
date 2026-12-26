@@ -111,7 +111,8 @@ h2.script{font-size:2rem;margin:26px 0 8px;line-height:1.25}
 
 /* ---------- footer ---------- */
 footer{background:var(--ivory);color:var(--ink);min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 24px calc(80px + env(safe-area-inset-bottom,0px))}
-footer h2{font-style:normal;font-size:2.3rem;line-height:1.1;margin:8px 0 0;color:var(--brown2)}
+footer #fHosts{width:100%;container-type:inline-size}
+footer h2.script{white-space:nowrap;font-size:min(2.1rem,7cqw);line-height:1.45;margin:16px 0 0;color:var(--brown2)}
 footer .fnote{margin-top:12px;font-size:.82rem;opacity:.85}
 footer .fhost+.fhost{position:relative;margin-top:30px;padding-top:28px}
 footer .fhost+.fhost:before{content:"";position:absolute;top:0;left:50%;width:60px;margin-left:-30px;height:1px;background:var(--gold)}
